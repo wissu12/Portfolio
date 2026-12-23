@@ -25,9 +25,9 @@ Les couleurs et polices sont en haut de `src/styles.css`.
 
 ## Publier
 
-```bash
-npm run build      # résultat dans dist/portfolio/browser
-```
+Le site est en ligne sur **https://wissu12.github.io/Portfolio/**.
 
-Le dossier `dist/portfolio/browser` se dépose tel quel sur Netlify, Vercel ou GitHub Pages.
-Pour GitHub Pages dans un sous-dossier : `npx ng build --base-href /nom-du-depot/`.
+Chaque `git push` sur la branche `main` le reconstruit et le republie automatiquement
+(fichier `.github/workflows/deploy.yml`, onglet **Actions** du dépôt pour suivre la publication).
+
+Pour construire à la main : `npm run build` (résultat dans `dist/portfolio/browser`).
