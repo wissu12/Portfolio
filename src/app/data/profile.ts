@@ -23,6 +23,8 @@ export interface Project {
   highlights: L[];
   stack: string[];
   shots: Shot[];
+  /** Étapes du circuit, affichées à la place des captures quand il n'y en a pas. */
+  flow?: L[];
   /** Short code shown on the card when there are no screenshots. */
   monogram: string;
   repo: string;
@@ -174,30 +176,12 @@ export const projects: Project[] = [
       },
     ],
     stack: ['Angular 20', 'Spring Boot 4', 'Java 21', 'Spring Security', 'JWT', 'MySQL'],
-    shots: [
-      {
-        src: 'projects/parc-auto/dashboard.jpg',
-        alt: { fr: 'Tableau de bord du gestionnaire', en: 'Fleet manager dashboard' },
-        caption: { fr: 'Tableau de bord du gestionnaire', en: 'Fleet manager dashboard' },
-      },
-      {
-        src: 'projects/parc-auto/inspection.jpg',
-        alt: {
-          fr: 'Contrôle du véhicule rendu, avec dommages signalés sur le schéma',
-          en: 'Returned vehicle check, with reported damage on the diagram',
-        },
-        caption: { fr: 'Contrôle au retour : schéma de dommages', en: 'Return check: damage diagram' },
-      },
-      {
-        src: 'projects/parc-auto/vehicules.jpg',
-        alt: { fr: 'Inventaire du parc avec filtres', en: 'Fleet inventory with filters' },
-        caption: { fr: 'Inventaire du parc', en: 'Fleet inventory' },
-      },
-      {
-        src: 'projects/parc-auto/login.jpg',
-        alt: { fr: 'Écran de connexion', en: 'Sign-in screen' },
-        caption: { fr: 'Connexion par matricule', en: 'Sign-in with employee ID' },
-      },
+    shots: [],
+    flow: [
+      { fr: 'Demande', en: 'Request' },
+      { fr: 'Validation', en: 'Approval' },
+      { fr: 'Attribution', en: 'Assignment' },
+      { fr: 'Contrôle au retour', en: 'Return check' },
     ],
     repo: '',
     demo: '',

@@ -46,7 +46,7 @@
         <h1 class="headline">
           <span class="sr-only">{{ profile.name }} : </span>
           <span class="line"><span style="--i: 0">{{ t(ui.hero.line1) }}</span></span>
-          <span class="line"><span style="--i: 1" class="outline">{{ t(ui.hero.line2) }}</span></span>
+          <span class="line"><span style="--i: 1">{{ t(ui.hero.line2) }}</span></span>
           <span class="line"><span style="--i: 2">{{ t(ui.hero.line3) }}</span></span>
           <span class="line"><span style="--i: 3"><em>{{ t(ui.hero.line4) }}</em></span></span>
         </h1>
@@ -148,6 +148,7 @@
 
       <!-- Featured -->
       <article class="feature" appReveal>
+        @if (featured.shots.length) {
         <div class="feature-visual" (pointermove)="tilt($event)" (pointerleave)="untilt($event)">
           <div class="browser">
             <div class="browser-bar">
@@ -163,12 +164,24 @@
           </div>
           <span class="sticker" aria-hidden="true">✦ {{ t(ui.project.featured) }} ✦</span>
         </div>
+        } @else {
+          <div class="feature-poster" aria-hidden="true">
+            <span class="poster-mono">{{ featured.monogram }}</span>
+            <ol class="poster-flow">
+              @for (f of featured.flow ?? []; track $index; let i = $index) {
+                <li><span class="pf-n">{{ pad(i + 1) }}</span>{{ t(f) }}</li>
+              }
+            </ol>
+            <span class="sticker">✦ {{ t(ui.project.featured) }} ✦</span>
+          </div>
+        }
 
         <div class="feature-body">
           <p class="eyebrow">{{ t(featured.context) }}</p>
           <h3 class="feature-title">{{ t(featured.name) }}</h3>
           <p class="feature-summary">{{ t(featured.summary) }}</p>
 
+          @if (featured.shots.length) {
           <div class="thumbs" role="tablist">
             @for (s of featured.shots; track s.src; let i = $index) {
               <button type="button" role="tab" [attr.aria-selected]="i === shotIndex()" [class.is-on]="i === shotIndex()" (click)="showShot(i)">
@@ -177,6 +190,7 @@
               </button>
             }
           </div>
+          }
 
           <ol class="steps">
             @for (h of featured.highlights; track $index; let i = $index) {
@@ -189,7 +203,9 @@
               <li>{{ s }}</li>
             }
           </ul>
-          <p class="note">{{ t(ui.project.shotsNote) }}</p>
+          @if (featured.shots.length) {
+            <p class="note">{{ t(ui.project.shotsNote) }}</p>
+          }
 
           @if (featured.repo || featured.demo) {
             <div class="project-links">
@@ -434,6 +450,7 @@
 </footer>
 
 <!-- Screenshot viewer -->
+@if (featured.shots.length) {
 <dialog #lightbox class="lightbox" (click)="onLightboxClick($event)" (keydown)="onLightboxKey($event)">
   <figure>
     <img [src]="currentShot().src" [alt]="t(currentShot().alt)" />
@@ -448,3 +465,4 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
   </button>
 </dialog>
+}
