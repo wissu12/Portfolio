@@ -93,7 +93,7 @@ export const profile = {
   contact: {
     email: 'mrs.wissalelouafy@gmail.com',
     linkedin: 'https://www.linkedin.com/in/wissal-el-ouafy-33b7841a0',
-    github: '',
+    github: 'https://github.com/wissu12',
     /* Chemin d'un CV placé dans le dossier public/ */
     cv: 'Wissal_El_Ouafy_CV.pdf',
   },
