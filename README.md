@@ -1,59 +1,33 @@
 # Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
+Portfolio bilingue (FR / EN) construit avec Angular 20.
 
-## Development server
-
-To start a local development server, run:
+## Lancer en local
 
 ```bash
-ng serve
+npm install
+npm start          # http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Modifier le contenu
 
-## Code scaffolding
+Tout le texte est dans **`src/app/data/profile.ts`** : nom, titre, présentation,
+projets, compétences, parcours, contact. Chaque texte existe en `fr` et en `en`.
+Un champ vide (`''`) n'est pas affiché.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Contact : remplissez `contact.email`, `contact.linkedin`, `contact.github`.
+- CV : déposez le PDF dans `public/` puis indiquez son nom dans `contact.cv`.
+- Projets : ajoutez des captures dans `public/projects/<projet>/` et listez-les dans `shots`.
+- Liens d'un projet : `repo` (code source) et `demo`.
+
+Les libellés fixes (menu, boutons, titres de section) sont dans `src/app/data/ui.ts`.
+Les couleurs et polices sont en haut de `src/styles.css`.
+
+## Publier
 
 ```bash
-ng generate component component-name
+npm run build      # résultat dans dist/portfolio/browser
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Le dossier `dist/portfolio/browser` se dépose tel quel sur Netlify, Vercel ou GitHub Pages.
+Pour GitHub Pages dans un sous-dossier : `npx ng build --base-href /nom-du-depot/`.
